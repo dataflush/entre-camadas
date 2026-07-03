@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+import { getCollection } from "astro:content";
+
+const posts = await getCollection("posts");
+
+posts.sort((a, b) =>
+  b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<Layout>
+
+<h1>Entre Camadas</h1>
+
+<p>
+Um laboratório aberto de estudos sobre infraestrutura,
+cloud computing, Linux, bancos de dados,
+engenharia de software e sistemas.
+</p>
+
+<h2>Registros</h2>
+
+<ul>
+
+{
+posts.map(post => (
+
+<li>
+
+<a href={`/posts/${post.id}/`}>
+
+{post.data.title}
+
+</a>
+
+<small>
+
+ — {post.data.date.toLocaleDateString("pt-BR")}
+
+</small>
+
+</li>
+
+))
+}
+
+</ul>
+
+</Layout>

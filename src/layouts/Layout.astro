@@ -1,0 +1,71 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Entre Camadas",
+  description = "Um laboratório aberto de estudos em engenharia de software."
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+
+  <title>{title}</title>
+  <meta name="description" content={description} />
+</head>
+
+<body>
+
+<header>
+  <a href="/">
+    <strong>Entre Camadas</strong>
+  </a>
+</header>
+
+<main>
+  <slot />
+</main>
+
+<footer>
+  <small>
+    © 2026 Bruno Machado
+  </small>
+</footer>
+
+</body>
+</html>
+
+<style>
+
+:root{
+    font-family: system-ui, sans-serif;
+}
+
+body{
+    max-width: 760px;
+    margin:auto;
+    padding:2rem;
+    line-height:1.7;
+}
+
+header{
+    margin-bottom:3rem;
+}
+
+footer{
+    margin-top:5rem;
+    color:#777;
+    font-size:.9rem;
+}
+
+a{
+    color:inherit;
+}
+
+</style>
